@@ -139,7 +139,10 @@ class CPyDockAdapter(ModelAdapter):
             else:
                 sasa.append(-1.0)
         sasa = np.array(sasa)
-        hydrogens = np.array([0 if atom.is_hydrogen() else 1 for atom in atoms])
+        # Flags must be 1 for hydrogen atoms and match the C type "unsigned int"
+        hydrogens = np.array(
+            [1 if atom.is_hydrogen() else 0 for atom in atoms], dtype=np.uintc
+        )
         log.info("Done.")
 
         reference_points = ModelAdapter.load_reference_points(molecule)
